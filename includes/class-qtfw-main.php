@@ -122,7 +122,7 @@ class Main {
 		$screen_id = ( $screen && isset( $screen->id ) ) ? (string) $screen->id : '';
 
 		$is_products = ( 'edit-product' === $screen_id )
-			&& ( $this->settings->is_enabled( 'admin_total_sold' ) || $this->settings->is_enabled( 'stock_qty' ) || $this->settings->is_enabled( 'quick_copy' ) );
+			&& ( $this->settings->is_enabled( 'admin_total_sold' ) || $this->settings->is_enabled( 'stock_qty' ) || $this->settings->is_enabled( 'quick_copy' ) || $this->settings->is_enabled( 'last_sold' ) );
 
 		$is_orders = $this->settings->is_enabled( 'previous_orders' ) && (
 			'edit-shop_order' === $screen_id
@@ -171,6 +171,10 @@ class Main {
 
 			if ( $this->settings->is_enabled( 'store_snapshot' ) ) {
 				require_once QTFW_PLUGIN_DIR . 'includes/admin/classes/store-snapshot.php';
+			}
+
+			if ( $this->settings->is_enabled( 'last_sold' ) ) {
+				require_once QTFW_PLUGIN_DIR . 'includes/admin/classes/last-sold.php';
 			}
 
 			if ( $this->settings->is_enabled( 'quick_copy' ) ) {
@@ -224,6 +228,10 @@ class Main {
 
 			if ( $this->settings->is_enabled( 'store_snapshot' ) ) {
 				new \QTFW\Includes\Admin\Classes\Store_Snapshot();
+			}
+
+			if ( $this->settings->is_enabled( 'last_sold' ) ) {
+				new \QTFW\Includes\Admin\Classes\Last_Sold();
 			}
 
 			if ( $this->settings->is_enabled( 'quick_copy' ) ) {

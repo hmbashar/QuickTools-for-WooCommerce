@@ -4,7 +4,7 @@ Tags: total sold, ecommerce, low stock, orders, product sales
 Requires at least: 5.3
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,6 +27,7 @@ QuickTools for WooCommerce enhances your WooCommerce admin and storefront with l
 * **Sale Countdown (Storefront):** Live countdown when a scheduled sale is about to end (window filterable via `qtfw_sale_countdown_window`).
 * **Quick ID / SKU copy (Products):** One-click Copy ID and Copy SKU row actions on the Products list.
 * **Store Snapshot:** Today's paid orders and sales, low-stock products and top sellers on one page under WooCommerce.
+* **Last Sold column (Products):** How long ago each product was last part of a paid order.
 * **Previous Orders column (Orders):** Previous-order status badges matched by billing phone (with/without country code). Works with classic orders and HPOS.
 * **Performance-minded:** Disabled features are not loaded; CSS/JS enqueue only on relevant screens.
 
@@ -75,8 +76,14 @@ The name joins the words "quick" and "tools": small tools that save time. WooCom
 2. Total Sold metric card on the single product page.
 3. Previous Orders status badges on the orders list.
 4. Sold column badges with tooltips on the products list.
+5. Last Sold column on the products list.
+6. Store Snapshot page under WooCommerce.
 
 == Changelog ==
+
+= 2.1.0 =
+* Added a Last Sold column to the Products list, with its own Control Center toggle.
+* New card-based design for the Store Snapshot page, with product images and sales bars.
 
 = 2.0.0 =
 * Added the Store Snapshot page (WooCommerce → Store Snapshot) with today's sales, low stock and top sellers, and its own Control Center toggle.
@@ -116,6 +123,9 @@ The name joins the words "quick" and "tools": small tools that save time. WooCom
 * Security and performance hardening: capability checks, escaped output, request-level query cache, conditional asset loading.
 
 == Upgrade Notice ==
+
+= 2.1.0 =
+Adds a Last Sold column to the Products list.
 
 = 2.0.0 =
 Adds a Store Snapshot page under WooCommerce for users who can view store reports. Requires WordPress 5.3 or later.

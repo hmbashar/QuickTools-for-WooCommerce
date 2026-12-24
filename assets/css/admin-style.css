@@ -270,40 +270,223 @@ th#product_sold,
 	color: #646970;
 }
 
+/* Last Sold — admin products column */
+.wp-list-table th.column-qtfw_last_sold {
+	width: 10%;
+	min-width: 128px;
+}
+
+.qtfw-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 5px 10px 5px 8px;
+	border: 1px solid transparent;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1;
+	white-space: nowrap;
+}
+
+.qtfw-pill--fresh {
+	background: #edfaef;
+	border-color: #b8e6bf;
+	color: #007017;
+}
+
+.qtfw-pill--recent {
+	background: #f0f6fc;
+	border-color: #c5d9ed;
+	color: #135e96;
+}
+
+.qtfw-pill--stale {
+	background: linear-gradient(180deg, #fff8e5 0%, #fff3cd 100%);
+	border-color: #e2c36b;
+	color: #8a6116;
+}
+
+.qtfw-pill--never {
+	background: #f3f4f5;
+	border-color: #dcdcde;
+	color: #646970;
+}
+
 /* Store Snapshot screen */
 .qtfw-snapshot {
-	max-width: 720px;
+	max-width: 1080px;
+	color: #1c1917;
+}
+
+.qtfw-snapshot__hero {
+	margin: 12px 0 18px;
+	padding: 26px 30px;
+	border: 1px solid rgba(28, 25, 23, 0.08);
+	border-radius: 20px;
+	background:
+		radial-gradient(900px 220px at 0% 0%, rgba(15, 118, 110, 0.16), transparent 60%),
+		linear-gradient(160deg, #fffdf8 0%, #f7f3ec 100%);
+	box-shadow: 0 18px 40px rgba(28, 25, 23, 0.06);
+}
+
+.qtfw-snapshot__eyebrow {
+	margin: 0 0 6px;
+	color: #0f766e;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.qtfw-snapshot__hero h1 {
+	margin: 0;
+	padding: 0;
+	font-size: 28px;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+}
+
+.qtfw-snapshot__date {
+	margin: 6px 0 0;
+	color: #78716c;
+}
+
+.qtfw-snapshot__stats,
+.qtfw-snapshot__panels {
+	display: grid;
+	gap: 16px;
+	margin-bottom: 16px;
 }
 
 .qtfw-snapshot__stats {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 10px;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.qtfw-snapshot__panels {
+	grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+	align-items: start;
+}
+
+.qtfw-snapshot__stat,
+.qtfw-snapshot__panel {
+	border: 1px solid rgba(28, 25, 23, 0.08);
+	border-radius: 16px;
+	background: #fffcf7;
+	box-shadow: 0 10px 28px rgba(28, 25, 23, 0.05);
 }
 
 .qtfw-snapshot__stat {
-	padding: 12px;
-	border: 1px solid #dcdcde;
-	border-radius: 8px;
-	background: #f6f7f7;
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 18px 20px;
+}
+
+.qtfw-snapshot__icon.dashicons {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 46px;
+	height: 46px;
+	border-radius: 14px;
+	background: rgba(15, 118, 110, 0.12);
+	color: #0f766e;
+	font-size: 24px;
 }
 
 .qtfw-snapshot__stat strong {
 	display: block;
-	font-size: 20px;
-	line-height: 1.3;
+	font-size: 24px;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
 }
 
-.qtfw-snapshot h2 {
-	margin: 16px 0 6px;
+.qtfw-snapshot__stat div > span {
+	color: #78716c;
+}
+
+.qtfw-snapshot__panel {
+	padding: 18px 20px 8px;
+}
+
+.qtfw-snapshot__panel h2 {
+	margin: 0 0 8px;
+	font-size: 15px;
+	font-weight: 700;
+}
+
+.qtfw-snapshot__panel ul,
+.qtfw-snapshot__panel ol {
+	margin: 0;
+	list-style: none;
+}
+
+.qtfw-snapshot__panel li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin: 0;
+	padding: 10px 0;
+	border-top: 1px solid rgba(28, 25, 23, 0.06);
+}
+
+.qtfw-snapshot__thumb img {
+	display: block;
+	width: 40px;
+	height: 40px;
+	border-radius: 10px;
+}
+
+.qtfw-snapshot__name {
+	flex: 1;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.qtfw-snapshot__rank {
+	width: 22px;
+	color: #a8a29e;
+	font-weight: 700;
+}
+
+.qtfw-snapshot__badge {
+	padding: 4px 10px;
+	border: 1px solid #e2c36b;
+	border-radius: 999px;
+	background: #fff8e5;
+	color: #8a6116;
+	font-size: 12px;
 	font-weight: 600;
 }
 
-.qtfw-snapshot li {
-	display: flex;
-	justify-content: space-between;
-	gap: 12px;
-	margin: 0;
-	padding: 5px 0;
-	border-bottom: 1px solid #f0f0f1;
+.qtfw-snapshot__badge--out {
+	border-color: #f0b8bb;
+	background: #fcf0f1;
+	color: #b32d2e;
+}
+
+.qtfw-snapshot__sold {
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.qtfw-snapshot__bar {
+	flex-basis: 100%;
+	height: 6px;
+	margin-left: 34px;
+	border-radius: 999px;
+	background: rgba(15, 118, 110, 0.1);
+}
+
+.qtfw-snapshot__bar span {
+	display: block;
+	height: 100%;
+	border-radius: 999px;
+	background: linear-gradient(90deg, #0f766e, #14b8a6);
+}
+
+.qtfw-snapshot__empty {
+	color: #78716c;
 }

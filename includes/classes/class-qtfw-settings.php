@@ -77,6 +77,7 @@ class Settings {
 			'sale_countdown'             => 1,
 			'quick_copy'                 => 1,
 			'store_snapshot'             => 1,
+			'last_sold'                  => 1,
 		);
 	}
 
@@ -145,6 +146,11 @@ class Settings {
 			'store_snapshot'             => array(
 				'title'       => __( 'Store Snapshot page', 'quicktools-for-woocommerce' ),
 				'description' => __( 'A WooCommerce → Store Snapshot page with today\'s sales, low-stock products and top sellers.', 'quicktools-for-woocommerce' ),
+				'area'        => __( 'Admin', 'quicktools-for-woocommerce' ),
+			),
+			'last_sold'                  => array(
+				'title'       => __( 'Last Sold column (Products)', 'quicktools-for-woocommerce' ),
+				'description' => __( 'Show how long ago each product was last part of a paid order.', 'quicktools-for-woocommerce' ),
 				'area'        => __( 'Admin', 'quicktools-for-woocommerce' ),
 			),
 		);
