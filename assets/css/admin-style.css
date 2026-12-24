@@ -269,3 +269,41 @@ th#product_sold,
 	border-color: #dcdcde;
 	color: #646970;
 }
+
+/* Store Snapshot screen */
+.qtfw-snapshot {
+	max-width: 720px;
+}
+
+.qtfw-snapshot__stats {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+}
+
+.qtfw-snapshot__stat {
+	padding: 12px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #f6f7f7;
+}
+
+.qtfw-snapshot__stat strong {
+	display: block;
+	font-size: 20px;
+	line-height: 1.3;
+}
+
+.qtfw-snapshot h2 {
+	margin: 16px 0 6px;
+	font-weight: 600;
+}
+
+.qtfw-snapshot li {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 0;
+	padding: 5px 0;
+	border-bottom: 1px solid #f0f0f1;
+}

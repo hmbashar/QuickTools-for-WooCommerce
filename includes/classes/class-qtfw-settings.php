@@ -76,6 +76,7 @@ class Settings {
 			'best_seller'                => 1,
 			'sale_countdown'             => 1,
 			'quick_copy'                 => 1,
+			'store_snapshot'             => 1,
 		);
 	}
 
@@ -139,6 +140,11 @@ class Settings {
 			'quick_copy'                 => array(
 				'title'       => __( 'Quick ID / SKU copy (Products)', 'quicktools-for-woocommerce' ),
 				'description' => __( 'Add one-click "Copy ID" and "Copy SKU" actions to each row on the products list.', 'quicktools-for-woocommerce' ),
+				'area'        => __( 'Admin', 'quicktools-for-woocommerce' ),
+			),
+			'store_snapshot'             => array(
+				'title'       => __( 'Store Snapshot page', 'quicktools-for-woocommerce' ),
+				'description' => __( 'A WooCommerce → Store Snapshot page with today\'s sales, low-stock products and top sellers.', 'quicktools-for-woocommerce' ),
 				'area'        => __( 'Admin', 'quicktools-for-woocommerce' ),
 			),
 		);

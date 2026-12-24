@@ -130,7 +130,9 @@ class Main {
 			|| false !== strpos( (string) $hook_suffix, 'wc-orders' )
 		);
 
-		if ( ! $is_products && ! $is_orders ) {
+		$is_snapshot = 'woocommerce_page_qtfw-snapshot' === $screen_id && $this->settings->is_enabled( 'store_snapshot' );
+
+		if ( ! $is_products && ! $is_orders && ! $is_snapshot ) {
 			return;
 		}
 
@@ -165,6 +167,10 @@ class Main {
 
 			if ( $this->settings->is_enabled( 'stock_qty' ) ) {
 				require_once QTFW_PLUGIN_DIR . 'includes/admin/classes/stock-qty.php';
+			}
+
+			if ( $this->settings->is_enabled( 'store_snapshot' ) ) {
+				require_once QTFW_PLUGIN_DIR . 'includes/admin/classes/store-snapshot.php';
 			}
 
 			if ( $this->settings->is_enabled( 'quick_copy' ) ) {
@@ -214,6 +220,10 @@ class Main {
 
 			if ( $this->settings->is_enabled( 'stock_qty' ) ) {
 				new \QTFW\Includes\Admin\Classes\Stock_Qty();
+			}
+
+			if ( $this->settings->is_enabled( 'store_snapshot' ) ) {
+				new \QTFW\Includes\Admin\Classes\Store_Snapshot();
 			}
 
 			if ( $this->settings->is_enabled( 'quick_copy' ) ) {

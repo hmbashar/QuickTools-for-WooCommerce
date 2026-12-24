@@ -1,10 +1,10 @@
 === QuickTools for WooCommerce ===
 Contributors: hmbashar
-Tags: total sold, ecommerce, woocommerce, orders, product sales
-Requires at least: 5.0
+Tags: total sold, ecommerce, low stock, orders, product sales
+Requires at least: 5.3
 Requires PHP: 7.4
-Tested up to: 7.1.3
-Stable tag: 1.8.0
+Tested up to: 7.2
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,6 +26,7 @@ QuickTools for WooCommerce enhances your WooCommerce admin and storefront with l
 * **Best Seller badge (Storefront):** Badge on the top-selling products (count filterable via `qtfw_best_seller_count`).
 * **Sale Countdown (Storefront):** Live countdown when a scheduled sale is about to end (window filterable via `qtfw_sale_countdown_window`).
 * **Quick ID / SKU copy (Products):** One-click Copy ID and Copy SKU row actions on the Products list.
+* **Store Snapshot:** Today's paid orders and sales, low-stock products and top sellers on one page under WooCommerce.
 * **Previous Orders column (Orders):** Previous-order status badges matched by billing phone (with/without country code). Works with classic orders and HPOS.
 * **Performance-minded:** Disabled features are not loaded; CSS/JS enqueue only on relevant screens.
 
@@ -52,6 +53,22 @@ Yes. Go to WooCommerce → QuickTools and toggle each feature. Disabled features
 = How can I report a bug or request a feature? =
 Open an issue on the plugin's [GitHub repository](https://github.com/hmbashar/QuickTools-for-WooCommerce).
 
+== Source code ==
+
+All PHP, CSS and JavaScript ships unminified in the plugin. The repository is public: https://github.com/hmbashar/QuickTools-for-WooCommerce
+
+== Privacy ==
+
+The plugin does not track users and sends no data to outside servers. It reads orders and products in your own database, including the billing phone for the Previous Orders column. The Low Stock email goes to your site admin address through your site's own mail setup.
+
+== External services ==
+
+This plugin does not use any external service.
+
+== Trademarks ==
+
+The name joins the words "quick" and "tools": small tools that save time. WooCommerce is a trademark of its owner; this plugin is not affiliated with or endorsed by WooCommerce or Automattic.
+
 == Screenshots ==
 
 1. Control Center — enable or disable each QuickTools feature from WooCommerce → QuickTools.
@@ -60,6 +77,10 @@ Open an issue on the plugin's [GitHub repository](https://github.com/hmbashar/Qu
 4. Sold column badges with tooltips on the products list.
 
 == Changelog ==
+
+= 2.0.0 =
+* Added the Store Snapshot page (WooCommerce → Store Snapshot) with today's sales, low stock and top sellers, and its own Control Center toggle.
+* Added a license file and Privacy, Source code, External services and Trademarks notes.
 
 = 1.8.0 =
 * Added Quick ID/SKU copy row actions on the Products list, with its own Control Center toggle.
@@ -95,6 +116,9 @@ Open an issue on the plugin's [GitHub repository](https://github.com/hmbashar/Qu
 * Security and performance hardening: capability checks, escaped output, request-level query cache, conditional asset loading.
 
 == Upgrade Notice ==
+
+= 2.0.0 =
+Adds a Store Snapshot page under WooCommerce for users who can view store reports. Requires WordPress 5.3 or later.
 
 = 1.1.0 =
 Adds a Control Center to enable/disable each feature securely.
