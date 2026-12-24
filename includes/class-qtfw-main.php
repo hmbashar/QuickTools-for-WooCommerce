@@ -181,6 +181,10 @@ class Main {
 				require_once QTFW_PLUGIN_DIR . 'includes/admin/classes/order-items.php';
 			}
 
+			if ( $this->settings->is_enabled( 'order_notes' ) ) {
+				require_once QTFW_PLUGIN_DIR . 'includes/admin/classes/order-notes.php';
+			}
+
 			if ( $this->settings->is_enabled( 'quick_copy' ) ) {
 				require_once QTFW_PLUGIN_DIR . 'includes/admin/classes/quick-copy.php';
 			}
@@ -240,6 +244,10 @@ class Main {
 
 			if ( $this->settings->is_enabled( 'order_items' ) ) {
 				new \QTFW\Includes\Admin\Classes\Order_Items();
+			}
+
+			if ( $this->settings->is_enabled( 'order_notes' ) ) {
+				new \QTFW\Includes\Admin\Classes\Order_Notes();
 			}
 
 			if ( $this->settings->is_enabled( 'quick_copy' ) ) {

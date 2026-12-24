@@ -3,7 +3,7 @@
  * Plugin Name: QuickTools for WooCommerce
  * Plugin URI:  https://github.com/hmbashar/QuickTools-for-WooCommerce
  * Description: WooCommerce toolkit for sales insights, stock alerts and previous-order badges, with a switch for every feature.
- * Version:     2.2.0
+ * Version:     2.3.0
  * Author:      Md Abul Bashar
  * Author URI:  https://github.com/hmbashar
  * Text Domain: quicktools-for-woocommerce
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants.
-define( 'QTFW_VERSION', '2.2.0' );
+define( 'QTFW_VERSION', '2.3.0' );
 define( 'QTFW_PLUGIN_FILE', __FILE__ );
 define( 'QTFW_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'QTFW_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

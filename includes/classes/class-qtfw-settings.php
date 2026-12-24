@@ -79,6 +79,7 @@ class Settings {
 			'store_snapshot'             => 1,
 			'last_sold'                  => 1,
 			'order_items'                => 1,
+			'order_notes'                => 1,
 		);
 	}
 
@@ -157,6 +158,11 @@ class Settings {
 			'order_items'                => array(
 				'title'       => __( 'Order Items column', 'quicktools-for-woocommerce' ),
 				'description' => __( 'Show the products and quantities of each order on the orders list.', 'quicktools-for-woocommerce' ),
+				'area'        => __( 'Admin', 'quicktools-for-woocommerce' ),
+			),
+			'order_notes'                => array(
+				'title'       => __( 'Order Notes column', 'quicktools-for-woocommerce' ),
+				'description' => __( 'Show how many notes each order has on the orders list, with the latest note on hover.', 'quicktools-for-woocommerce' ),
 				'area'        => __( 'Admin', 'quicktools-for-woocommerce' ),
 			),
 		);
