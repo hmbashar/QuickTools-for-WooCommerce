@@ -1,12 +1,18 @@
 name: Scheduled Release
 
 # Publishes a release for an existing tag and deploys it to WordPress.org.
-# No dates are scheduled right now. To schedule one, add a `schedule:` cron here
-# and a date -> tag map in the "Create release" step.
+# Scheduled (06:00 UTC):
+#   2026-12-31 -> 2.1.0
+#   2027-01-07 -> 2.2.0
+#   2027-01-14 -> 2.3.0
+#   2027-01-21 -> 2.4.0
+# Runs daily and does nothing on other dates.
 # GITHUB_TOKEN-created releases do not trigger other workflows, so the deploy
 # workflow is called directly instead of relying on the "release published" event.
 
 on:
+  schedule:
+    - cron: '0 6 * * *'
   workflow_dispatch:
     inputs:
       tag:
@@ -30,7 +36,22 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           INPUT_TAG: ${{ inputs.tag }}
         run: |
-          TAG="$INPUT_TAG"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="$INPUT_TAG"
+          else
+            case "$(date -u +%F)" in
+              2026-12-31) TAG="2.1.0" ;;
+              2027-01-07) TAG="2.2.0" ;;
+              2027-01-14) TAG="2.3.0" ;;
+              2027-01-21) TAG="2.4.0" ;;
+              *) TAG="" ;;
+            esac
+          fi
+          if [ -z "$TAG" ]; then
+            echo "No release scheduled for today; skipping."
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Release $TAG already exists; skipping."
             echo "should_deploy=false" >> "$GITHUB_OUTPUT"
