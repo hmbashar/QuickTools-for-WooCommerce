@@ -4,7 +4,7 @@ Tags: total sold, ecommerce, low stock, orders, product sales
 Requires at least: 5.3
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 2.3.0
+Stable tag: 2.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,6 +30,7 @@ QuickTools for WooCommerce enhances your WooCommerce admin and storefront with l
 * **Last Sold column (Products):** How long ago each product was last part of a paid order.
 * **Order Items column:** Products and quantities of each order, right on the orders list.
 * **Order Notes column:** Note count on the orders list, with the latest note on hover.
+* **Stock & Sales CSV export:** Download every product with stock and units sold.
 * **Previous Orders column (Orders):** Previous-order status badges matched by billing phone (with/without country code). Works with classic orders and HPOS.
 * **Performance-minded:** Disabled features are not loaded; CSS/JS enqueue only on relevant screens.
 
@@ -82,8 +83,12 @@ The name joins the words "quick" and "tools": small tools that save time. WooCom
 6. Store Snapshot page under WooCommerce.
 7. Order Items column on the orders list.
 8. Order Notes column with the latest note on hover.
+9. Stock and sales CSV export button on the products list.
 
 == Changelog ==
+
+= 2.4.0 =
+* Added a Stock & Sales CSV export button on the Products list, with its own Control Center toggle.
 
 = 2.3.0 =
 * Added an Order Notes column to the orders list, with its own Control Center toggle.
@@ -133,6 +138,9 @@ The name joins the words "quick" and "tools": small tools that save time. WooCom
 * Security and performance hardening: capability checks, escaped output, request-level query cache, conditional asset loading.
 
 == Upgrade Notice ==
+
+= 2.4.0 =
+Adds a CSV export button to the Products list.
 
 = 2.3.0 =
 Adds a Notes column to the orders list.

@@ -597,3 +597,34 @@ th#product_sold,
 	visibility: visible;
 	opacity: 1;
 }
+
+/* CSV export button — products list */
+.tablenav .qtfw-export {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	height: 30px;
+	padding: 0 14px;
+	border-radius: 999px;
+	background: linear-gradient(135deg, #0f766e, #14b8a6);
+	box-shadow: 0 6px 14px rgba(15, 118, 110, 0.25);
+	color: #fff;
+	font-weight: 600;
+	text-decoration: none;
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tablenav .qtfw-export:hover,
+.tablenav .qtfw-export:focus {
+	box-shadow: 0 10px 20px rgba(15, 118, 110, 0.32);
+	color: #fff;
+	transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tablenav .qtfw-export,
+	.tablenav .qtfw-export:hover {
+		transform: none;
+		transition: none;
+	}
+}

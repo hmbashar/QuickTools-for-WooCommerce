@@ -122,7 +122,7 @@ class Main {
 		$screen_id = ( $screen && isset( $screen->id ) ) ? (string) $screen->id : '';
 
 		$is_products = ( 'edit-product' === $screen_id )
-			&& ( $this->settings->is_enabled( 'admin_total_sold' ) || $this->settings->is_enabled( 'stock_qty' ) || $this->settings->is_enabled( 'quick_copy' ) || $this->settings->is_enabled( 'last_sold' ) );
+			&& ( $this->settings->is_enabled( 'admin_total_sold' ) || $this->settings->is_enabled( 'stock_qty' ) || $this->settings->is_enabled( 'quick_copy' ) || $this->settings->is_enabled( 'last_sold' ) || $this->settings->is_enabled( 'csv_export' ) );
 
 		$is_orders = ( $this->settings->is_enabled( 'previous_orders' ) || $this->settings->is_enabled( 'order_items' ) || $this->settings->is_enabled( 'order_notes' ) ) && (
 			'edit-shop_order' === $screen_id
@@ -183,6 +183,10 @@ class Main {
 
 			if ( $this->settings->is_enabled( 'order_notes' ) ) {
 				require_once QTFW_PLUGIN_DIR . 'includes/admin/classes/order-notes.php';
+			}
+
+			if ( $this->settings->is_enabled( 'csv_export' ) ) {
+				require_once QTFW_PLUGIN_DIR . 'includes/admin/classes/csv-export.php';
 			}
 
 			if ( $this->settings->is_enabled( 'quick_copy' ) ) {
@@ -248,6 +252,10 @@ class Main {
 
 			if ( $this->settings->is_enabled( 'order_notes' ) ) {
 				new \QTFW\Includes\Admin\Classes\Order_Notes();
+			}
+
+			if ( $this->settings->is_enabled( 'csv_export' ) ) {
+				new \QTFW\Includes\Admin\Classes\Csv_Export();
 			}
 
 			if ( $this->settings->is_enabled( 'quick_copy' ) ) {
