@@ -78,6 +78,7 @@ class Settings {
 			'quick_copy'                 => 1,
 			'store_snapshot'             => 1,
 			'last_sold'                  => 1,
+			'order_items'                => 1,
 		);
 	}
 
@@ -151,6 +152,11 @@ class Settings {
 			'last_sold'                  => array(
 				'title'       => __( 'Last Sold column (Products)', 'quicktools-for-woocommerce' ),
 				'description' => __( 'Show how long ago each product was last part of a paid order.', 'quicktools-for-woocommerce' ),
+				'area'        => __( 'Admin', 'quicktools-for-woocommerce' ),
+			),
+			'order_items'                => array(
+				'title'       => __( 'Order Items column', 'quicktools-for-woocommerce' ),
+				'description' => __( 'Show the products and quantities of each order on the orders list.', 'quicktools-for-woocommerce' ),
 				'area'        => __( 'Admin', 'quicktools-for-woocommerce' ),
 			),
 		);

@@ -124,7 +124,7 @@ class Main {
 		$is_products = ( 'edit-product' === $screen_id )
 			&& ( $this->settings->is_enabled( 'admin_total_sold' ) || $this->settings->is_enabled( 'stock_qty' ) || $this->settings->is_enabled( 'quick_copy' ) || $this->settings->is_enabled( 'last_sold' ) );
 
-		$is_orders = $this->settings->is_enabled( 'previous_orders' ) && (
+		$is_orders = ( $this->settings->is_enabled( 'previous_orders' ) || $this->settings->is_enabled( 'order_items' ) || $this->settings->is_enabled( 'order_notes' ) ) && (
 			'edit-shop_order' === $screen_id
 			|| 'woocommerce_page_wc-orders' === $screen_id
 			|| false !== strpos( (string) $hook_suffix, 'wc-orders' )
@@ -175,6 +175,10 @@ class Main {
 
 			if ( $this->settings->is_enabled( 'last_sold' ) ) {
 				require_once QTFW_PLUGIN_DIR . 'includes/admin/classes/last-sold.php';
+			}
+
+			if ( $this->settings->is_enabled( 'order_items' ) ) {
+				require_once QTFW_PLUGIN_DIR . 'includes/admin/classes/order-items.php';
 			}
 
 			if ( $this->settings->is_enabled( 'quick_copy' ) ) {
@@ -232,6 +236,10 @@ class Main {
 
 			if ( $this->settings->is_enabled( 'last_sold' ) ) {
 				new \QTFW\Includes\Admin\Classes\Last_Sold();
+			}
+
+			if ( $this->settings->is_enabled( 'order_items' ) ) {
+				new \QTFW\Includes\Admin\Classes\Order_Items();
 			}
 
 			if ( $this->settings->is_enabled( 'quick_copy' ) ) {

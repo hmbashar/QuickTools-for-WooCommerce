@@ -490,3 +490,57 @@ th#product_sold,
 .qtfw-snapshot__empty {
 	color: #78716c;
 }
+
+/* Order Items — orders list */
+.wp-list-table th.column-qtfw_order_items {
+	width: 230px;
+}
+
+.qtfw-order-items {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 4px;
+	margin: 0;
+}
+
+.qtfw-order-items li {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	max-width: 100%;
+	margin: 0;
+	padding: 3px 4px 3px 3px;
+	border: 1px solid rgba(28, 25, 23, 0.08);
+	border-radius: 999px;
+	background: #fffcf7;
+	line-height: 1.2;
+}
+
+.qtfw-order-items__thumb img {
+	display: block;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+}
+
+.qtfw-order-items__name {
+	overflow: hidden;
+	font-weight: 500;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.qtfw-order-items__qty {
+	padding: 3px 8px;
+	border-radius: 999px;
+	background: rgba(15, 118, 110, 0.12);
+	color: #0f766e;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.qtfw-order-items li.qtfw-order-items__more {
+	padding: 4px 10px;
+	color: #78716c;
+}
